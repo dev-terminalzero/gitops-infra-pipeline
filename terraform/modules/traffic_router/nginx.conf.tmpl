@@ -1,0 +1,22 @@
+events { worker_connections 1024; }
+
+http {
+    upstream auth_backend {
+        server auth-primary:8000 weight=${primary_weight};
+        server auth-canary:8000 weight=${canary_weight};
+    }
+
+    server {
+        listen 80;
+
+        location /healthz {
+            stub_status on;
+        }
+
+        location / {
+            proxy_pass http://auth_backend;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+    }
+}

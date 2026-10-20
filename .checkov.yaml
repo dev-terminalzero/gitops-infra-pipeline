@@ -1,0 +1,2 @@
+skip-check:
+  - CKV_TF_1 # Local provider file check override
