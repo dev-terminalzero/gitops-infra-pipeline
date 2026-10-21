@@ -1,20 +1,30 @@
-# gitops-infra-pipeline
+# Automated GitOps Infrastructure & DevSecOps Pipeline (`gitops-infra-pipeline`)
 
-[![Staged Rollout Pipeline](https://github.com/earljohn-spec/gitops-infra-pipeline/actions/workflows/staged-deploy.yml/badge.svg)](https://github.com/earljohn-spec/gitops-infra-pipeline/actions)
-![Automated Tests](https://img.shields.io/badge/tests-15%20passed-008060)
-![Security Debt](https://img.shields.io/badge/CVE%20Debt-Zero-008060)
-![IaC](https://img.shields.io/badge/IaC-Terraform%201.5%2B-5C2D91)
+[![CI Pipeline](https://github.com/earljohn-spec/gitops-infra-pipeline/actions/workflows/staged-deploy.yml/badge.svg)](https://github.com/earljohn-spec/gitops-infra-pipeline/actions/workflows/staged-deploy.yml)
+[![Tests Passing](https://img.shields.io/badge/Pytest-30%20Passing-emerald?style=flat-square)](https://github.com/earljohn-spec/gitops-infra-pipeline)
+[![Governance](https://img.shields.io/badge/Governance-PMBOK%20%2F%20IEEE%20WBS-blue?style=flat-square)](docs/WBS.md)
+[![Institution](https://img.shields.io/badge/Institution-DNSC%20Panabo-amber?style=flat-square)](https://github.com/earljohn-spec)
 
-Automated GitOps CI/CD pipeline featuring containerized microservices (`auth-service`, `gateway-service`), modular Infrastructure as Code (Terraform), staged canary traffic shifting (10% -> 100%), automated health probing, and zero-downtime emergency rollbacks.
+Automated GitOps Infrastructure-as-Code (IaC) deployment pipeline with containerized FastAPI microservices (`auth-service`, `gateway-service`), modular Terraform configurations, Trivy DevSecOps container security scanning, Nginx canary routing (90/10 traffic split), and zero-downtime rollback scripts.
 
-## Architecture Highlights
-- **Staged Rollout Engine:** Dynamic Nginx upstream traffic splitting (`90% Primary` / `10% Canary`).
-- **Automated Health Probing:** Probes `/healthz` and latency metrics before promoting to production.
-- **Zero-Downtime Rollback:** Automated script reverts traffic split to stable N-1 state upon HTTP failure or >500ms latency spike.
-- **AppSec Hardening:** Non-root Docker user (`appuser`), static IaC scanning (Checkov, TFLint), and 100% automated test coverage.
+---
 
-## Repository Governance & Verification
-- **Automated Tests:** 15 verified Pytest integration tests covering IaC templates, Docker container security, health check failure thresholds, and rollback triggers.
-- **Zero CVE Policy:** Hardened Python 3.11-slim runtime with zero security vulnerabilities.
+## Core Infrastructure Features
+- `DevSecOps Gate` — Trivy vulnerability scanning blocking deployments on critical vulnerabilities
+- `Nginx Canary Router` — Dynamic traffic routing serving 90% production baseline and 10% canary
+- `Terraform IaC` — Modular infrastructure provisioning (`main.tf`, `variables.tf`, `outputs.tf`)
+- `Resilience & Health` — Automated health probes and zero-downtime bash rollback scripts (`scripts/rollback.sh`)
 
-Architected & Maintained by **Earl John Plaza** (IT Project Manager & Systems Engineer — Davao Del Norte State College of Panabo).
+---
+
+## Quickstart & Testing
+
+```bash
+python -m pytest tests/ -q
+
+---
+
+## Governance & Institution
+- WBS Governance: Formally documented under PMBOK/IEEE standards in docs/WBS.md.
+- Institution: Davao Del Norte State College of Panabo (BSIT 3rd Year)
+- Role Authority: IT Project Manager (earljohn-spec)
